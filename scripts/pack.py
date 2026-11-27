@@ -7,10 +7,11 @@ Run from anywhere:
 
     python scripts/pack.py
 
-The script writes two zips into packages/:
+The script writes three zips into packages/:
 
     mw-new-tab-firefox-<version>.zip
     mw-new-tab-edge-<version>.zip
+    mw-new-tab-chrome-<version>.zip
 
 Bytes are stable across Windows and Linux: paths are sorted, zip
 timestamps are fixed, line endings in text files are normalized to
@@ -120,12 +121,35 @@ def firefox_manifest(source: dict) -> dict:
 def edge_manifest(source: dict) -> dict:
     """Return a manifest copy suitable for Edge Add-ons.
 
-    Edge and Chrome ignore `browser_specific_settings`, but a store
-    listing is cleaner without a Firefox-only block, so it is stripped
-    here. Everything else stays identical to the source.
+    Edge ignores `browser_specific_settings`, but a store listing is
+    cleaner without a Firefox-only block, so it is stripped here.
+    Everything else stays identical to the source. The Chrome package
+    uses chrome_manifest(), which also strips that block and then
+    adds minimum_chrome_version.
     """
     data = json.loads(json.dumps(source))
     data.pop("browser_specific_settings", None)
+    return data
+
+
+def chrome_manifest(source: dict) -> dict:
+    """Return a manifest copy suitable for the Chrome Web Store.
+
+    `browser_specific_settings` is Firefox-only (gecko id and data
+    consent), so it is stripped. `chrome_url_overrides.newtab` is
+    the supported way to replace the Chrome new tab page and is
+    left unchanged. No additional permissions are added.
+
+    `minimum_chrome_version` is set to 109. Manifest V3, promise-based
+    `storage.local`, and `crypto.randomUUID` are all available well
+    before that, and 109 is a modest floor that avoids claiming
+    support for very old Chrome builds we have not packed against.
+    The source manifest omits this key so the Firefox and Edge
+    packages do not grow a Chrome-only field.
+    """
+    data = json.loads(json.dumps(source))
+    data.pop("browser_specific_settings", None)
+    data["minimum_chrome_version"] = "109"
     return data
 
 
@@ -353,7 +377,7 @@ def apply_source_date_epoch() -> None:
 
 
 def main(argv: Iterable[str] | None = None) -> int:
-    """Pack both browser zips and print their SHA-256 sums."""
+    """Pack the Firefox, Edge, and Chrome zips and print their SHA-256 sums."""
     parser = argparse.ArgumentParser(description="Pack deterministic store zips.")
     parser.add_argument(
         "--root",
@@ -378,7 +402,17 @@ def main(argv: Iterable[str] | None = None) -> int:
     outputs = {
         "firefox": (firefox_manifest(source), package_name(version, "firefox")),
         "edge": (edge_manifest(source), package_name(version, "edge")),
+        "chrome": (chrome_manifest(source), package_name(version, "chrome")),
     }
+    chrome = outputs["chrome"][0]
+    if "browser_specific_settings" in chrome:
+        raise SystemExit("Chrome manifest must not include browser_specific_settings")
+    if chrome.get("minimum_chrome_version") != "109":
+        raise SystemExit("Chrome manifest must set minimum_chrome_version to 109")
+    if chrome.get("chrome_url_overrides", {}).get("newtab") != "newtab.html":
+        raise SystemExit("Chrome manifest must keep chrome_url_overrides.newtab")
+    if chrome.get("permissions") != ["storage"]:
+        raise SystemExit("Chrome manifest permissions must stay ['storage']")
 
     print(f"Packing MW New Tab {version} from {root}")
     for browser, (manifest, filename) in outputs.items():

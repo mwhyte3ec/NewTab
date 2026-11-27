@@ -30,6 +30,26 @@ You do not need a store listing to try this on your own computer.
 Load the source folder itself (there is no build step, no bundler,
 and no minification).
 
+### Google Chrome (unpacked)
+
+Chrome keeps an unpacked extension loaded after you restart the
+browser. The store package sets `minimum_chrome_version` to 109;
+loading this folder unpacked works in current Chrome as well,
+because Chrome ignores the Firefox-only `browser_specific_settings`
+block in the source manifest.
+
+1. Open `chrome://extensions`.
+2. Turn on **Developer mode**.
+3. Click **Load unpacked** and choose this folder (the one that
+   contains `manifest.json`).
+4. Open a new tab. You should see the dashboard (or, after you set
+   it, the URL you picked).
+5. Open settings from the gear on the dashboard, from the extension
+   icon on the toolbar, or from **Details → Extension settings**.
+
+To update after you pull a new version, click **Reload** on
+`chrome://extensions`.
+
 ### Microsoft Edge (unpacked)
 
 Edge keeps an unpacked extension loaded after you restart the
@@ -110,16 +130,18 @@ only):
 python scripts/pack.py
 ```
 
-That writes two deterministic zips into `packages/` (the folder is
+That writes three deterministic zips into `packages/` (the folder is
 gitignored):
 
 - `packages/mw-new-tab-firefox-0.1.0.zip`
 - `packages/mw-new-tab-edge-0.1.0.zip`
+- `packages/mw-new-tab-chrome-0.1.0.zip`
 
 The Firefox zip includes the `browser_specific_settings.gecko` id
-(`newtab@malchome`). The Edge zip is the same source with that
-block removed, because it is Firefox-only. Both zips also include
-`LICENSE`, `NOTICE`, `PRIVACY.md`, and this README.
+(`newtab@malchome`). The Edge and Chrome zips omit that Firefox-only
+block. The Chrome zip also sets `minimum_chrome_version` to 109.
+All three zips include `LICENSE`, `NOTICE`, `PRIVACY.md`, and this
+README.
 
 The packer sorts paths, fixes zip timestamps, normalizes text files
 to LF, and sets Unix permission fields explicitly, so a pack run on
@@ -145,10 +167,12 @@ source, not a minified or substituted copy.
    # Linux / macOS
    sha256sum packages/mw-new-tab-firefox-0.1.0.zip
    sha256sum packages/mw-new-tab-edge-0.1.0.zip
+   sha256sum packages/mw-new-tab-chrome-0.1.0.zip
 
    # Windows PowerShell
    Get-FileHash -Algorithm SHA256 packages\mw-new-tab-firefox-0.1.0.zip
    Get-FileHash -Algorithm SHA256 packages\mw-new-tab-edge-0.1.0.zip
+   Get-FileHash -Algorithm SHA256 packages\mw-new-tab-chrome-0.1.0.zip
    ```
 
 The hashes must match the published *upload* zips. A file you later
@@ -157,6 +181,7 @@ The hashes must match the published *upload* zips. A file you later
 - Mozilla re-signs a listed add-on as an `.xpi`, which adds
   `META-INF` files and changes the hash.
 - Microsoft may wrap or re-pack a submission.
+- The Chrome Web Store may also re-wrap a submitted zip.
 
 In those cases, unzip both the rebuilt zip and the store download,
 ignore signing directories such as `META-INF`, and compare the

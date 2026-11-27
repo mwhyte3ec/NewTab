@@ -19,7 +19,10 @@ import { homedir, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = resolve(join(dirname(fileURLToPath(import.meta.url)), ".."));
+const root = resolve(
+  process.env.NEWTAB_E2E_ROOT ||
+    join(dirname(fileURLToPath(import.meta.url)), "..")
+);
 const userDataDir = mkdtempSync(join(tmpdir(), "newtab-e2e-"));
 
 /**
