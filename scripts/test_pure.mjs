@@ -128,6 +128,85 @@ assert(
   NewTab.searchPlaceholder({ searchEngine: "duckduckgo" }) === "Search DuckDuckGo"
 );
 
+function stubApi(permissions, hasQuery) {
+  const api = {
+    runtime: {
+      getManifest: function () {
+        return { permissions: permissions };
+      }
+    }
+  };
+  if (hasQuery) {
+    api.search = {
+      query: function () {
+        return Promise.resolve();
+      }
+    };
+  }
+  return api;
+}
+
+const chromeApi = stubApi(["storage", "search"], true);
+const edgeWithApiNoPerm = stubApi(["storage"], true);
+const firefoxApi = stubApi(["storage"], false);
+
+assert("chrome has search api", NewTab.hasBrowserSearchApi(chromeApi) === true);
+assert("firefox has no search api", NewTab.hasBrowserSearchApi(firefoxApi) === false);
+assert(
+  "chrome uses browser-default mode",
+  NewTab.searchModeForApi(chromeApi) === "browser-default"
+);
+assert(
+  "edge with api but no search permission stays template",
+  NewTab.searchModeForApi(edgeWithApiNoPerm) === "template"
+);
+assert(
+  "firefox uses template mode",
+  NewTab.searchModeForApi(firefoxApi) === "template"
+);
+assert(
+  "missing api uses template mode",
+  NewTab.searchModeForApi(null) === "template"
+);
+
+const browserReq = NewTab.browserSearchRequest("  hello world  ");
+assert(
+  "browser search request shape",
+  browserReq.ok === true &&
+    browserReq.mode === "browser-default" &&
+    browserReq.request.text === "hello world" &&
+    browserReq.request.disposition === "CURRENT_TAB"
+);
+assert(
+  "browser search request rejects empty",
+  NewTab.browserSearchRequest("   ").ok === false
+);
+
+const chromePlan = NewTab.planSearch({ searchEngine: "duckduckgo" }, "cats", chromeApi);
+assert(
+  "chrome plan uses browser-default, not a DDG url",
+  chromePlan.ok === true &&
+    chromePlan.mode === "browser-default" &&
+    chromePlan.request.text === "cats" &&
+    chromePlan.request.disposition === "CURRENT_TAB" &&
+    !chromePlan.url
+);
+const firefoxPlan = NewTab.planSearch({ searchEngine: "duckduckgo" }, "cats", firefoxApi);
+assert(
+  "firefox plan stays a template URL",
+  firefoxPlan.ok === true &&
+    firefoxPlan.mode === "template" &&
+    firefoxPlan.url === "https://duckduckgo.com/?q=cats"
+);
+assert(
+  "placeholder for chrome default engine",
+  NewTab.searchPlaceholder({ searchEngine: "duckduckgo" }, chromeApi) === "Search the web"
+);
+assert(
+  "placeholder for firefox still names the engine",
+  NewTab.searchPlaceholder({ searchEngine: "duckduckgo" }, firefoxApi) === "Search DuckDuckGo"
+);
+
 // Tiles
 assert("letter from title", NewTab.tileLetter(" wiki ") === "W");
 assert("letter empty", NewTab.tileLetter("  ") === "?");

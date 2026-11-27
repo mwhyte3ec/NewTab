@@ -93,7 +93,11 @@
 
       <section aria-labelledby="search-heading">
         <h2 id="search-heading">Search</h2>
-        <div class="field">
+        <p id="browser-search-note" class="hint" hidden>
+          Chrome uses your browser's default search engine, so a new-tab
+          search respects the engine already chosen in Chrome's settings.
+        </p>
+        <div class="field" id="search-engine-field">
           <label for="search-engine">Search engine</label>
           <select id="search-engine"></select>
         </div>

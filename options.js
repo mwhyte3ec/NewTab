@@ -114,7 +114,16 @@
     setVisible("background-file-field", backgroundType === "file");
 
     const engine = document.getElementById("search-engine");
-    setVisible("custom-search-field", engine && engine.value === "custom");
+    let api = null;
+    try {
+      api = NewTab.getBrowserApi();
+    } catch (err) {
+      api = null;
+    }
+    const browserDefault = NewTab.usesBrowserDefaultSearch(api);
+    setVisible("browser-search-note", browserDefault);
+    setVisible("search-engine-field", !browserDefault);
+    setVisible("custom-search-field", !browserDefault && engine && engine.value === "custom");
 
     const nameInput = document.getElementById("display-name");
     const preview = document.getElementById("greeting-preview");
@@ -193,7 +202,14 @@
       setMessage("background-url-error", "");
     }
 
-    if (current.searchEngine === "custom") {
+    let api = null;
+    try {
+      api = NewTab.getBrowserApi();
+    } catch (err) {
+      api = null;
+    }
+    const skipEngineErrors = NewTab.usesBrowserDefaultSearch(api);
+    if (!skipEngineErrors && current.searchEngine === "custom") {
       const search = NewTab.validateSearchTemplate(current.customSearchUrl, { allowEmpty: true });
       if (!current.customSearchUrl.trim()) {
         setMessage("custom-search-error", "Enter a search URL that includes %s.", "error");

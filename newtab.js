@@ -171,15 +171,25 @@
         if (!currentSettings) {
           return;
         }
-        const result = NewTab.buildSearchUrl(currentSettings, input.value);
-        if (!result.ok) {
-          input.setCustomValidity(result.error || "Can't search with the current settings.");
-          input.reportValidity();
-          return;
+        let api = null;
+        try {
+          api = NewTab.getBrowserApi();
+        } catch (err) {
+          api = null;
         }
-        input.setCustomValidity("");
-        // User-initiated navigation, not an extension-initiated fetch.
-        global.location.assign(result.url);
+        NewTab.performSearch(currentSettings, input.value, api).then(function (result) {
+          if (!result.ok) {
+            input.setCustomValidity(result.error || "Can't search with the current settings.");
+            input.reportValidity();
+            return;
+          }
+          input.setCustomValidity("");
+          if (result.mode === "template" && result.url) {
+            // User-initiated navigation, not an extension-initiated fetch.
+            global.location.assign(result.url);
+          }
+          // browser-default: chrome.search.query already handles the tab.
+        });
       });
     }
 
@@ -207,7 +217,13 @@
     renderTiles(settings);
     const input = document.getElementById("search-input");
     if (input) {
-      input.placeholder = NewTab.searchPlaceholder(settings);
+      let api = null;
+      try {
+        api = NewTab.getBrowserApi();
+      } catch (err) {
+        api = null;
+      }
+      input.placeholder = NewTab.searchPlaceholder(settings, api);
       input.setCustomValidity("");
     }
   }

@@ -100,7 +100,9 @@ toolbar icon.
 - **Go to URL:** an http or https address only. Addresses with a
   username or password are rejected so those are not stored.
 - **Dashboard:** your name, an optional background image, the search
-  engine, and the tile list.
+  engine, and the tile list. In Chrome, the search box uses the
+  browser's default search engine instead of an in-extension picker,
+  to comply with Chrome Web Store policy.
 - **Background file size:** a file is stored as a data URL in
   extension storage, which is typically capped at 10 MB. Under 1 MB
   is best; 2.5 MB is the hard limit.
@@ -110,9 +112,11 @@ restart. They are not synced across computers.
 
 ## Permissions and privacy
 
-The manifest requests only the `storage` permission. See
-[PRIVACY.md](PRIVACY.md) for the full statement: this extension
-collects no data.
+The source manifest, and the Firefox and Edge packages, request only
+the `storage` permission. The Chrome package also requests `search`,
+so the dashboard search box can call `chrome.search.query` and use
+the browser's default engine. See [PRIVACY.md](PRIVACY.md) for the
+full statement: this extension collects no data.
 
 Search and tile clicks are ordinary navigations in the tab, the same
 as typing an address or following a bookmark. A background image
@@ -139,7 +143,9 @@ gitignored):
 
 The Firefox zip includes the `browser_specific_settings.gecko` id
 (`newtab@malchome`). The Edge and Chrome zips omit that Firefox-only
-block. The Chrome zip also sets `minimum_chrome_version` to 109.
+block. The Chrome zip also sets `minimum_chrome_version` to 109 and adds
+the `search` permission so new-tab search can use
+`chrome.search.query`.
 All three zips include `LICENSE`, `NOTICE`, `PRIVACY.md`, and this
 README.
 

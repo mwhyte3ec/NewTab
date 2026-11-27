@@ -150,9 +150,39 @@ async function main() {
     log("search box present", await newtab.locator("#search-input").isVisible());
     log("settings button present", await newtab.locator("#open-settings").isVisible());
 
+    const usesBrowserSearch = await newtab.evaluate(() => {
+      return NewTab.usesBrowserDefaultSearch(NewTab.getBrowserApi());
+    });
+    if (usesBrowserSearch) {
+      await newtab.evaluate(() => {
+        const api = NewTab.getBrowserApi();
+        window.__searchQueryCalls = [];
+        api.search.query = (info) => {
+          window.__searchQueryCalls.push(info);
+          return Promise.resolve();
+        };
+      });
+      await newtab.fill("#search-input", "mw new tab test");
+      await newtab.click("#search-submit");
+      const calls = await newtab.evaluate(() => window.__searchQueryCalls);
+      log(
+        "chrome.search.query called",
+        Array.isArray(calls) &&
+          calls.length === 1 &&
+          calls[0].text === "mw new tab test" &&
+          calls[0].disposition === "CURRENT_TAB",
+        JSON.stringify(calls)
+      );
+    }
+
     const options = await context.newPage();
     await options.goto(origin + "/options.html", { waitUntil: "domcontentloaded" });
     await options.waitForSelector("#display-name", { timeout: 10000 });
+    if (usesBrowserSearch) {
+      const pickerHidden = await options.locator("#search-engine-field").isHidden();
+      const noteVisible = await options.locator("#browser-search-note").isVisible();
+      log("engine picker hidden on Chrome", pickerHidden && noteVisible, `pickerHidden=${pickerHidden} noteVisible=${noteVisible}`);
+    }
     await options.fill("#display-name", "Test User");
     await options.click("#save-now");
     await options.waitForFunction(() => {

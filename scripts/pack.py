@@ -138,7 +138,12 @@ def chrome_manifest(source: dict) -> dict:
     `browser_specific_settings` is Firefox-only (gecko id and data
     consent), so it is stripped. `chrome_url_overrides.newtab` is
     the supported way to replace the Chrome new tab page and is
-    left unchanged. No additional permissions are added.
+    left unchanged.
+
+    The Chrome package adds the `search` permission so the dashboard
+    search box can call `chrome.search.query` and use the browser's
+    default engine, which Chrome Web Store policy requires of new-tab
+    search boxes. Firefox and Edge packages stay storage-only.
 
     `minimum_chrome_version` is set to 109. Manifest V3, promise-based
     `storage.local`, and `crypto.randomUUID` are all available well
@@ -150,6 +155,7 @@ def chrome_manifest(source: dict) -> dict:
     data = json.loads(json.dumps(source))
     data.pop("browser_specific_settings", None)
     data["minimum_chrome_version"] = "109"
+    data["permissions"] = ["storage", "search"]
     return data
 
 
@@ -411,8 +417,8 @@ def main(argv: Iterable[str] | None = None) -> int:
         raise SystemExit("Chrome manifest must set minimum_chrome_version to 109")
     if chrome.get("chrome_url_overrides", {}).get("newtab") != "newtab.html":
         raise SystemExit("Chrome manifest must keep chrome_url_overrides.newtab")
-    if chrome.get("permissions") != ["storage"]:
-        raise SystemExit("Chrome manifest permissions must stay ['storage']")
+    if chrome.get("permissions") != ["storage", "search"]:
+        raise SystemExit("Chrome manifest permissions must be ['storage', 'search']")
 
     print(f"Packing MW New Tab {version} from {root}")
     for browser, (manifest, filename) in outputs.items():
