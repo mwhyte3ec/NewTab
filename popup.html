@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Custom New Tab</title>
+    <link rel="stylesheet" href="shared.css">
+    <style>
+      /* Popup-only layout: a compact card that hands off to options.
+         The style is in this file rather than inline attributes so
+         the page still has no inline script, and so a tiny popup
+         does not need its own stylesheet. */
+      html, body {
+        width: 16rem;
+        min-height: 0;
+        margin: 0;
+      }
+      main {
+        padding: 0.9rem 1rem 1rem;
+      }
+      p {
+        margin: 0 0 0.75rem;
+        color: var(--paper-dim);
+        line-height: 1.4;
+      }
+      button {
+        appearance: none;
+        width: 100%;
+        border: 0;
+        background: var(--gold);
+        color: var(--gold-ink);
+        font: inherit;
+        font-weight: 650;
+        border-radius: 999px;
+        padding: 0.55rem 0.8rem;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Open settings to choose the dashboard or a URL for new tabs.</p>
+      <button type="button" id="open-settings">Open settings</button>
+    </main>
+    <script src="lib/browser.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,261 @@
+/* options.css
+ * Copyright 2026 Michael Whyte
+ * Licensed under the Apache License, Version 2.0
+ *
+ * Settings page. A single readable column, with the tile list and
+ * the background controls getting a little more room than the rest.
+ */
+
+body {
+  background:
+    radial-gradient(circle at top right, rgba(224, 180, 92, 0.08), transparent 28rem),
+    var(--ink);
+  color: var(--paper);
+}
+
+.wrap {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+header.page-head h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+header.page-head p {
+  margin: 0.5rem 0 0;
+  color: var(--paper-dim);
+  line-height: 1.5;
+}
+
+section {
+  margin-top: 1.75rem;
+  padding: 1.25rem 1.2rem 1.3rem;
+  background: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+section h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.field {
+  margin: 0 0 0.9rem;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+label,
+.legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.hint,
+.status,
+.error,
+.warning {
+  display: block;
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--paper-dim);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.warning {
+  color: var(--gold);
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+input[type="text"],
+input[type="url"],
+input[type="search"],
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.choice {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.choice input {
+  margin-top: 0.2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+button,
+.button-like {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-color: var(--gold);
+  font-weight: 650;
+}
+
+button.danger {
+  color: var(--danger);
+  border-color: rgba(212, 101, 90, 0.45);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tile-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.tile-row {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+}
+
+.tile-row .tile-mark {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.tile-meta {
+  min-width: 0;
+}
+
+.tile-meta strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tile-meta span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--paper-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tile-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  justify-content: flex-end;
+}
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 10;
+}
+
+.dialog {
+  width: min(28rem, 100%);
+  background: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  box-shadow: var(--shadow);
+}
+
+.dialog h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+}
+
+.preview {
+  margin-top: 0.75rem;
+  height: 7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background-color: var(--ink);
+  background-position: center;
+  background-size: cover;
+}
+
+.save-bar {
+  position: sticky;
+  bottom: 0;
+  margin-top: 1.5rem;
+  padding: 0.75rem 0 0;
+  background: linear-gradient(180deg, transparent, var(--ink) 30%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+#greeting-preview {
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+  color: var(--gold);
+}

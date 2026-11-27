@@ -1,0 +1,5 @@
+# Keep text files at LF so python scripts/pack.py produces the same
+# zip bytes on Windows (Odin) and Linux (the build box).
+* text=auto eol=lf
+*.png binary
+*.zip binary

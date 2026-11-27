@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Custom New Tab settings</title>
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="page-head">
+        <h1>Custom New Tab settings</h1>
+        <p>
+          These stay on this computer, in the browser's extension storage.
+          Nothing is sent to us — there is no account, no analytics, and no
+          cloud sync.
+        </p>
+      </header>
+
+      <section aria-labelledby="mode-heading">
+        <h2 id="mode-heading">What a new tab should do</h2>
+        <div class="choices" role="radiogroup" aria-labelledby="mode-heading">
+          <label class="choice">
+            <input type="radio" name="mode" id="mode-dashboard" value="dashboard">
+            <span>
+              <strong>Dashboard.</strong>
+              Show a clock, a greeting, a search box, and your bookmark tiles.
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="mode" id="mode-goto-url" value="goto-url">
+            <span>
+              <strong>Go to URL.</strong>
+              Open a page you pick, such as a bookmark wiki or a homepage.
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <section id="goto-section" aria-labelledby="goto-heading">
+        <h2 id="goto-heading">Go to URL</h2>
+        <div class="field">
+          <label for="goto-url">Address</label>
+          <input type="url" id="goto-url" placeholder="https://example.com" autocomplete="off" spellcheck="false">
+          <span id="goto-url-error" class="error" hidden></span>
+          <span class="hint">Only http and https addresses are allowed.</span>
+        </div>
+      </section>
+
+      <section id="dashboard-section" aria-labelledby="dashboard-heading">
+        <h2 id="dashboard-heading">Dashboard</h2>
+        <div class="field">
+          <label for="display-name">What should we call you?</label>
+          <input type="text" id="display-name" placeholder="your name" maxlength="80" autocomplete="nickname">
+          <p id="greeting-preview"></p>
+        </div>
+
+        <div class="field">
+          <span class="legend" id="background-legend">Background image</span>
+          <div class="choices" role="radiogroup" aria-labelledby="background-legend">
+            <label class="choice">
+              <input type="radio" name="background-type" id="background-type-none" value="none">
+              <span>None (solid color)</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="background-type" id="background-type-url" value="url">
+              <span>Image from a URL</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="background-type" id="background-type-file" value="file">
+              <span>Image from a file on this computer</span>
+            </label>
+          </div>
+        </div>
+        <div class="field" id="background-url-field">
+          <label for="background-url-input">Image URL</label>
+          <input type="url" id="background-url-input" placeholder="https://example.com/photo.jpg" autocomplete="off" spellcheck="false">
+          <span id="background-url-error" class="error" hidden></span>
+          <span class="hint">The browser will load this image when a new tab opens. Prefer https.</span>
+        </div>
+        <div class="field" id="background-file-field">
+          <label for="background-file">Choose a PNG, JPEG, WebP, or GIF</label>
+          <input type="file" id="background-file" accept="image/png,image/jpeg,image/webp,image/gif">
+          <span class="hint">Stored as a data URL in this browser. Under 1 MB is best; 2.5 MB is the limit, because extension storage is small.</span>
+          <span id="background-file-status" class="status" hidden></span>
+          <div class="actions">
+            <button type="button" id="clear-background-file" class="danger">Remove stored image</button>
+          </div>
+        </div>
+        <div id="background-preview" class="preview" hidden role="img" aria-label="Background preview"></div>
+      </section>
+
+      <section aria-labelledby="search-heading">
+        <h2 id="search-heading">Search</h2>
+        <div class="field">
+          <label for="search-engine">Search engine</label>
+          <select id="search-engine"></select>
+        </div>
+        <div class="field" id="custom-search-field">
+          <label for="custom-search-url">Custom search URL</label>
+          <input type="url" id="custom-search-url" placeholder="https://example.com/search?q=%s" autocomplete="off" spellcheck="false">
+          <span id="custom-search-error" class="error" hidden></span>
+          <span class="hint">Include %s where the query should go. Example: https://duckduckgo.com/?q=%s</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="tiles-heading">
+        <h2 id="tiles-heading">Bookmark tiles</h2>
+        <p class="hint">Tiles show a letter, not a site's favicon, so the extension never fetches icons from the network.</p>
+        <ul id="tile-list" class="tile-list"></ul>
+        <p id="tiles-empty" class="hint" hidden>No tiles yet.</p>
+        <div class="actions">
+          <button type="button" id="add-tile" class="primary">Add tile</button>
+        </div>
+      </section>
+
+      <div class="save-bar">
+        <span id="save-status" class="status" role="status" aria-live="polite"></span>
+        <button type="button" id="save-now" class="primary">Save</button>
+      </div>
+    </div>
+
+    <div id="tile-dialog" class="dialog-backdrop" hidden>
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="tile-dialog-title">
+        <h3 id="tile-dialog-title">Add tile</h3>
+        <div class="field">
+          <label for="tile-title">Title</label>
+          <input type="text" id="tile-title" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="tile-url">Address</label>
+          <input type="url" id="tile-url" placeholder="https://example.com" spellcheck="false">
+          <span id="tile-url-error" class="error" hidden></span>
+        </div>
+        <div class="actions">
+          <button type="button" id="tile-dialog-save" class="primary">Save tile</button>
+          <button type="button" id="tile-dialog-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="lib/browser.js"></script>
+    <script src="lib/settings.js"></script>
+    <script src="lib/time.js"></script>
+    <script src="lib/search.js"></script>
+    <script src="lib/tiles.js"></script>
+    <script src="lib/images.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

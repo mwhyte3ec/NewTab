@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New Tab</title>
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="newtab.css">
+  </head>
+  <body>
+    <!--
+      No inline scripts or event handlers: the Content Security Policy
+      of a MV3 extension page forbids them, and we would not want them
+      even if it did not. Behavior lives in newtab.js.
+    -->
+    <div id="backdrop" hidden></div>
+    <div id="scrim" hidden></div>
+
+    <div id="goto-error" class="panel" hidden>
+      <h1>Can't open that address</h1>
+      <p id="goto-error-message"></p>
+      <p>
+        <a id="goto-options-link" href="options.html">Open settings</a>
+        to pick a valid http or https address, or switch back to the dashboard.
+      </p>
+    </div>
+
+    <div id="dashboard" hidden>
+      <header class="top-bar">
+        <button type="button" id="open-settings" class="icon-button" aria-label="Open settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 13a7.7 7.7 0 0 0 .1-2l2-1.5-2-3.5-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3h-6l-.4 2.9a7.4 7.4 0 0 0-1.7 1L8.5 6 4.5 9.5 6.5 11a7.7 7.7 0 0 0 0 2l-2 1.5 2 3.5 2.4-1a7.4 7.4 0 0 0 1.7 1L9 21h6l.4-2.9a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.5Z"></path>
+          </svg>
+        </button>
+      </header>
+      <main class="center">
+        <p id="clock" class="clock" aria-live="polite"></p>
+        <p id="date" class="date"></p>
+        <h1 id="greeting" class="greeting"></h1>
+        <form id="search-form" class="search" role="search">
+          <label for="search-input" class="visually-hidden">Search</label>
+          <input id="search-input" type="search" name="q" autocomplete="off" placeholder="Search">
+          <button type="submit" id="search-submit">Search</button>
+        </form>
+        <ul id="tiles" class="tiles"></ul>
+        <p id="tiles-empty" class="hint" hidden>Add bookmark tiles in Settings.</p>
+      </main>
+    </div>
+
+    <script src="lib/browser.js"></script>
+    <script src="lib/settings.js"></script>
+    <script src="lib/time.js"></script>
+    <script src="lib/search.js"></script>
+    <script src="lib/tiles.js"></script>
+    <script src="lib/images.js"></script>
+    <script src="newtab.js"></script>
+  </body>
+</html>
