@@ -1,7 +1,7 @@
 # MW New Tab
 
 A small, open-source browser extension that replaces the new tab page
-in Microsoft Edge and Firefox. You can send a new tab straight to a
+in Google Chrome, Microsoft Edge, and Firefox. You can send a new tab straight to a
 URL you pick, or show a private dashboard with a clock, a greeting, a
 search box, and bookmark tiles.
 
@@ -10,6 +10,14 @@ extension's own. Settings live in the browser's extension storage on
 this computer. Tiles use a letter, not a remote favicon.
 
 Version 0.1.0. Licensed under the Apache License, Version 2.0.
+
+## About the name
+
+The repository is called `NewTab` because that was the working name
+while the extension was being built and tested. Before publishing, the
+product was renamed **MW New Tab** to tell it apart from the hundred-plus
+other extensions in the stores that are simply called "New Tab".
+The repository name was kept so existing clones and links keep working.
 
 ## Features
 
