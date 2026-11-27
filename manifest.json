@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "MW New Tab",
   "short_name": "MW New Tab",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Replace new tab with a URL you choose, or a private dashboard: clock, greeting, search, and bookmark tiles. No data collection.",
   "author": "Michael Whyte",
   "chrome_url_overrides": {

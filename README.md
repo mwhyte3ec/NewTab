@@ -9,7 +9,7 @@ There is no account, no analytics, and no network traffic of the
 extension's own. Settings live in the browser's extension storage on
 this computer. Tiles use a letter, not a remote favicon.
 
-Version 0.1.0. Licensed under the Apache License, Version 2.0.
+Version 0.1.1. Licensed under the Apache License, Version 2.0.
 
 ## About the name
 
@@ -145,9 +145,9 @@ python scripts/pack.py
 That writes three deterministic zips into `packages/` (the folder is
 gitignored):
 
-- `packages/mw-new-tab-firefox-0.1.0.zip`
-- `packages/mw-new-tab-edge-0.1.0.zip`
-- `packages/mw-new-tab-chrome-0.1.0.zip`
+- `packages/mw-new-tab-firefox-0.1.1.zip`
+- `packages/mw-new-tab-edge-0.1.1.zip`
+- `packages/mw-new-tab-chrome-0.1.1.zip`
 
 The Firefox zip includes the `browser_specific_settings.gecko` id
 (`newtab@malchome`). The Edge and Chrome zips omit that Firefox-only
@@ -179,14 +179,14 @@ source, not a minified or substituted copy.
 
    ```bash
    # Linux / macOS
-   sha256sum packages/mw-new-tab-firefox-0.1.0.zip
-   sha256sum packages/mw-new-tab-edge-0.1.0.zip
-   sha256sum packages/mw-new-tab-chrome-0.1.0.zip
+   sha256sum packages/mw-new-tab-firefox-0.1.1.zip
+   sha256sum packages/mw-new-tab-edge-0.1.1.zip
+   sha256sum packages/mw-new-tab-chrome-0.1.1.zip
 
    # Windows PowerShell
-   Get-FileHash -Algorithm SHA256 packages\mw-new-tab-firefox-0.1.0.zip
-   Get-FileHash -Algorithm SHA256 packages\mw-new-tab-edge-0.1.0.zip
-   Get-FileHash -Algorithm SHA256 packages\mw-new-tab-chrome-0.1.0.zip
+   Get-FileHash -Algorithm SHA256 packages\mw-new-tab-firefox-0.1.1.zip
+   Get-FileHash -Algorithm SHA256 packages\mw-new-tab-edge-0.1.1.zip
+   Get-FileHash -Algorithm SHA256 packages\mw-new-tab-chrome-0.1.1.zip
    ```
 
 The hashes must match the published *upload* zips. A file you later
