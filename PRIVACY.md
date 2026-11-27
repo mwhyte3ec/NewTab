@@ -1,6 +1,6 @@
-# Privacy policy — Custom New Tab
+# Privacy policy — MW New Tab
 
-Custom New Tab collects no data.
+MW New Tab collects no data.
 
 ## What is stored, and where
 

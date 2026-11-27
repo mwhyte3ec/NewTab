@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright 2026 Michael Whyte
 # Licensed under the Apache License, Version 2.0
-"""Build deterministic per-browser zip packages of Custom New Tab.
+"""Build deterministic per-browser zip packages of MW New Tab.
 
 Run from anywhere:
 
@@ -9,8 +9,8 @@ Run from anywhere:
 
 The script writes two zips into packages/:
 
-    custom-new-tab-<version>-firefox.zip
-    custom-new-tab-<version>-edge.zip
+    mw-new-tab-firefox-<version>.zip
+    mw-new-tab-edge-<version>.zip
 
 Bytes are stable across Windows and Linux: paths are sorted, zip
 timestamps are fixed, line endings in text files are normalized to
@@ -333,7 +333,7 @@ def _html_script_problems(name: str, text: str) -> list[str]:
 
 def package_name(version: str, browser: str) -> str:
     """Return the zip file name for a browser package."""
-    return f"custom-new-tab-{version}-{browser}.zip"
+    return f"mw-new-tab-{browser}-{version}.zip"
 
 
 def apply_source_date_epoch() -> None:
@@ -380,7 +380,7 @@ def main(argv: Iterable[str] | None = None) -> int:
         "edge": (edge_manifest(source), package_name(version, "edge")),
     }
 
-    print(f"Packing Custom New Tab {version} from {root}")
+    print(f"Packing MW New Tab {version} from {root}")
     for browser, (manifest, filename) in outputs.items():
         files = read_included_files(root, dump_manifest(manifest))
         data = zip_bytes(files)

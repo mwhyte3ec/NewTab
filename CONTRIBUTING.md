@@ -1,4 +1,4 @@
-# Contributing to Custom New Tab
+# Contributing to MW New Tab
 
 Thank you for looking at the source. This is a small, personal
 extension that is public so anyone can read it, fork it, and check

@@ -1,7 +1,4 @@
-# NewTab
-New Tab Extension for Edge and Firefox
-=======
-# Custom New Tab
+# MW New Tab
 
 A small, open-source browser extension that replaces the new tab page
 in Microsoft Edge and Firefox. You can send a new tab straight to a
@@ -116,8 +113,8 @@ python scripts/pack.py
 That writes two deterministic zips into `packages/` (the folder is
 gitignored):
 
-- `packages/custom-new-tab-0.1.0-firefox.zip`
-- `packages/custom-new-tab-0.1.0-edge.zip`
+- `packages/mw-new-tab-firefox-0.1.0.zip`
+- `packages/mw-new-tab-edge-0.1.0.zip`
 
 The Firefox zip includes the `browser_specific_settings.gecko` id
 (`newtab@malchome`). The Edge zip is the same source with that
@@ -146,12 +143,12 @@ source, not a minified or substituted copy.
 
    ```bash
    # Linux / macOS
-   sha256sum packages/custom-new-tab-0.1.0-firefox.zip
-   sha256sum packages/custom-new-tab-0.1.0-edge.zip
+   sha256sum packages/mw-new-tab-firefox-0.1.0.zip
+   sha256sum packages/mw-new-tab-edge-0.1.0.zip
 
    # Windows PowerShell
-   Get-FileHash -Algorithm SHA256 packages\custom-new-tab-0.1.0-firefox.zip
-   Get-FileHash -Algorithm SHA256 packages\custom-new-tab-0.1.0-edge.zip
+   Get-FileHash -Algorithm SHA256 packages\mw-new-tab-firefox-0.1.0.zip
+   Get-FileHash -Algorithm SHA256 packages\mw-new-tab-edge-0.1.0.zip
    ```
 
 The hashes must match the published *upload* zips. A file you later

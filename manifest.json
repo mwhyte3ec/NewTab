@@ -1,6 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Custom New Tab",
+  "name": "MW New Tab",
+  "short_name": "MW New Tab",
   "version": "0.1.0",
   "description": "Replace new tab with a URL you choose, or a private dashboard: clock, greeting, search, and bookmark tiles. No data collection.",
   "author": "Michael Whyte",
@@ -12,7 +13,7 @@
     "open_in_tab": true
   },
   "action": {
-    "default_title": "Custom New Tab settings",
+    "default_title": "MW New Tab settings",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",
