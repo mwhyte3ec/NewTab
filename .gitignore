@@ -18,3 +18,8 @@ ehthumbs.db
 *.log
 .env
 .env.*
+
+# Private working notes — kept on the local machine only, not in the repo
+BRIEF.md
+HANDOFF.md
+STORE-SUBMISSION.md
